@@ -51,7 +51,7 @@ public class OutboxPublisher {
             List<CompletableFuture<Void>> futures = events.stream()
                     .map(event ->
                             kafkaProducerService.sendMessage(
-                                            event.getAggregateId(),
+                                            event.getId().toString(),
                                             event.getPayload()
                                     )
                                     .thenRun(() ->

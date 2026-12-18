@@ -40,11 +40,9 @@ public class OrderService {
         event.setEventType("OrderCreated");
 
         event.setPayload(
-                "{\"orderId\":" +
-                        savedOrder.getId() +
-                        ",\"customerId\":\"" +
-                        savedOrder.getCustomerId() +
-                        "\"}"
+                "{\"orderId\":" + savedOrder.getId()
+                        + ",\"customerId\":\"" + savedOrder.getCustomerId() + "\""
+                        + ",\"amount\":" + savedOrder.getAmount() + "}"
         );
 
         event.setStatus("NEW");
